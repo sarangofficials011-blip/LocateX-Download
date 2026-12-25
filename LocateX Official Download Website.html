@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocateX — Official Android APK Download | Mutual-Consent Family GPS</title>
+  <meta name="description" content="Download LocateX APK in one click. Real-time family GPS map, Safe Zones, battery status, Instant SOS, and LocateX AI with 100% mutual consent." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              indigo: '#4F46E5',
+              violet: '#6366F1',
+              royal: '#2563EB',
+              royalHover: '#1D4ED8',
+              navy: '#0F172A',
+              slate: '#475569',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle minimalist map grid background for the hero */
+    .hero-map-grid {
+      background-color: #F8FAFF;
+      background-image:
+        radial-gradient(circle at 75% 35%, rgba(99, 102, 241, 0.10) 0%, rgba(238, 242, 255, 0.4) 38%, transparent 70%),
+        linear-gradient(to right, rgba(79, 70, 229, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(79, 70, 229, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    /* Concentric radar pulse rings behind smartphone mockup */
+    @keyframes radarPulse {
+      0% {
+        transform: translate(-50%, -50%) scale(0.88);
+        opacity: 0.65;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.22);
+        opacity: 0;
+      }
+    }
+
+    .radar-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(79, 70, 229, 0.22);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .radar-ring-animated {
+      animation: radarPulse 3.6s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+    }
+
+    .radar-ring-delay {
+      animation: radarPulse 3.6s cubic-bezier(0.2, 0.6, 0.35, 1) 1.8s infinite;
+    }
+
+    /* Smooth screen transition inside phone preview */
+    .phone-screen {
+      transition: opacity 0.26s ease, transform 0.26s ease;
+    }
+
+    .phone-screen.hidden-screen {
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+    }
+
+    /* FAQ accordion animation */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.25s ease;
+      opacity: 0;
+    }
+
+    .faq-item.open .faq-content {
+      max-height: 260px;
+      opacity: 1;
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Safe bottom padding on mobile so sticky download bar never overlaps footer */
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 78px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-[#0F172A] antialiased overflow-x-hidden selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Reusable SVG gradient definition for LocateX L° logo -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="locatexLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4F46E5" />
+        <stop offset="100%" stop-color="#6366F1" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ==================== STICKY TOP NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 shrink-0 focus:outline-none">
+        <svg class="w-9 h-9 shadow-sm rounded-[10px]" viewBox="0 0 40 40" fill="none" aria-label="LocateX Logo">
+          <rect width="40" height="40" rx="10" fill="url(#locatexLogoGrad)" />
+          <path d="M13.5 11.5V27.5H27" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="25.5" cy="13.5" r="3.2" stroke="#FFFFFF" stroke-width="2.4" fill="none" />
+        </svg>
+        <span class="font-display font-extrabold text-xl tracking-tight text-slate-900">LocateX</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#features" class="hover:text-indigo-600 transition-colors" data-i18n="navFeatures">Features</a>
+        <a href="#install" class="hover:text-indigo-600 transition-colors" data-i18n="navInstall">Install Guide</a>
+        <a href="#pricing" class="hover:text-indigo-600 transition-colors" data-i18n="navPricing">Pricing</a>
+        <a href="#faq" class="hover:text-indigo-600 transition-colors" data-i18n="navFaq">FAQ</a>
+      </nav>
+
+      <!-- Actions: Language Toggle + Download -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button
+          id="langToggleBtn"
+          type="button"
+          onclick="toggleLanguage()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 transition-all shadow-sm cursor-pointer"
+          aria-label="Toggle Language"
+        >
+          <svg class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span id="langToggleLabel">हिंदी</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="triggerOneClickDownload()"
+          class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-600/25 transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span data-i18n="navDownload">Download APK</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero-map-grid relative overflow-hidden border-b border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- Left Column: Copy + One-Click CTA -->
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-indigo-100 shadow-sm text-xs font-semibold text-slate-700 mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span data-i18n="heroBadge">Official Android APK • Mutual Consent GPS</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl leading-[1.12] tracking-tight text-slate-900 mb-5" data-i18n="heroTitle">
+            Stay Connected with Your Family in Real Time
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8" data-i18n="heroSubtitle">
+            Live GPS map, Safe Zones, battery alerts, Instant SOS, and LocateX AI — built for families with 100% mutual consent.
+          </p>
+
+          <!-- Primary CTA Row -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3">
+            <button
+              type="button"
+              onclick="triggerOneClickDownload()"
+              class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-bold text-base shadow-lg shadow-blue-600/25 transition-all cursor-pointer"
+            >
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span data-i18n="heroCta">Download LocateX APK</span>
+            </button>
+
+            <a
+              href="#install"
+              class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-semibold text-base shadow-sm transition-all"
+            >
+              <svg class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="10 8 16 12 10 16 10 8" />
+              </svg>
+              <span data-i18n="heroSecondary">How to Install (30 sec)</span>
+            </a>
+          </div>
+
+          <p class="mt-3 text-xs sm:text-sm text-slate-500 font-medium" id="heroSubtext" data-i18n="heroMicro">
+            Free to download • Android 8.0+ • Safe &amp; verified mutual-consent app
+          </p>
+
+          <!-- Compact Trust Row -->
+          <div class="mt-8 pt-6 border-t border-slate-200/80 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2.5 text-xs sm:text-sm font-medium text-slate-600">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span data-i18n="trust1">100% Mutual Consent</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              <span data-i18n="trust2">Pause Anytime</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span data-i18n="trust3">Firebase Auth</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-violet-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <span data-i18n="trust4">Hindi &amp; EN</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Smartphone Preview -->
+        <div class="lg:col-span-6 flex flex-col items-center">
+          <!-- Tab Pills -->
+          <div class="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-sm mb-7 z-10" role="tablist" aria-label="App Preview Screens">
+            <button type="button" onclick="switchPreview('map')" data-tab="map" class="preview-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition-all cursor-pointer" data-i18n="tabMap">Live Map</button>
+            <button type="button" onclick="switchPreview('track')" data-tab="track" class="preview-tab px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer" data-i18n="tabTrack">Track &amp; Invite</button>
+            <button type="button" onclick="switchPreview('ai')" data-tab="ai" class="preview-tab px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer" data-i18n="tabAi">LocateX AI</button>
+            <button type="button" onclick="switchPreview('signin')" data-tab="signin" class="preview-tab px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer" data-i18n="tabSignin">Sign In</button>
+          </div>
+
+          <!-- Phone Frame Wrapper with Radar Pulse Rings -->
+          <div class="relative flex items-center justify-center w-full max-w-[340px]">
+            <div class="radar-ring w-[360px] h-[360px] radar-ring-animated"></div>
+            <div class="radar-ring w-[360px] h-[360px] radar-ring-delay"></div>
+            <div class="radar-ring w-[290px] h-[290px] border-indigo-200/60"></div>
+
+            <!-- Matte-Black Android Smartphone Frame -->
+            <div class="relative w-[296px] sm:w-[308px] rounded-[42px] bg-[#111827] p-[11px] shadow-[0_28px_70px_-15px_rgba(15,23,42,0.34)] border border-slate-700/60 z-10">
+              <!-- Inner Display -->
+              <div class="relative rounded-[32px] bg-white overflow-hidden h-[588px] flex flex-col">
+                <!-- Punch-hole Camera + Status Bar -->
+                <div class="h-7 bg-white flex items-center justify-between px-5 pt-1 text-[10px] font-semibold text-slate-700 shrink-0 relative z-20">
+                  <span>10:17</span>
+                  <div class="w-3 h-3 rounded-full bg-slate-900 absolute left-1/2 -translate-x-1/2 top-2"></div>
+                  <div class="flex items-center gap-1">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm-4.95-4.95a7 7 0 0 1 9.9 0l-1.42 1.42a5 5 0 0 0-7.07 0l-1.41-1.42zm-3.54-3.54a12 12 0 0 1 16.98 0l-1.41 1.42a10 10 0 0 0-14.16 0l-1.41-1.42z"/></svg>
+                    <span>82%</span>
+                  </div>
+                </div>
+
+                <!-- Screen Container -->
+                <div class="relative flex-1 overflow-hidden">
+
+                  <!-- SCREEN 1: LIVE MAP -->
+                  <div id="screen-map" class="phone-screen h-full flex flex-col bg-white">
+                    <!-- App Header -->
+                    <div class="px-3.5 py-2 flex items-center justify-between border-b border-slate-100 shrink-0">
+                      <div class="flex items-center gap-1.5">
+                        <svg class="w-6 h-6 rounded-[6px]" viewBox="0 0 40 40" fill="none">
+                          <rect width="40" height="40" rx="10" fill="url(#locatexLogoGrad)" />
+                          <path d="M13.5 11.5V27.5H27" stroke="#FFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+                          <circle cx="25.5" cy="13.5" r="3.2" stroke="#FFF" stroke-width="2.4" fill="none" />
+                        </svg>
+                        <span class="font-display font-bold text-sm text-slate-900">LocateX</span>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded-full bg-slate-900 text-white text-[9px] font-bold tracking-wide">PRO</span>
+                      </div>
+                    </div>
+
+                    <!-- Sharing Status Strip -->
+                    <div class="px-3 py-2 bg-slate-50 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
+                      <span class="text-[10px] font-medium text-slate-600">Sharing active • Consent ON</span>
+                      <div class="flex gap-1">
+                        <span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[9px] font-semibold">Start</span>
+                        <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 text-[9px] font-semibold">Pause</span>
+                      </div>
+                    </div>
+
+                    <!-- Stylized SVG Terrain Map -->
+                    <div class="relative flex-1 bg-[#DCE7D7] overflow-hidden">
+                      <svg class="w-full h-full object-cover" viewBox="0 0 300 320" preserveAspectRatio="xMidYMid slice">
+                        <rect width="300" height="320" fill="#D5E3CE" />
+                        <!-- Terrain contours -->
+                        <path d="M-20,60 Q60,30 130,85 T320,65 L320,0 L-20,0 Z" fill="#C4D8BD" />
+                        <path d="M-10,210 Q90,170 170,225 T320,190 L320,320 L-10,320 Z" fill="#C2D5CE" />
+                        <path d="M180,0 Q230,90 190,160 T260,320 L320,320 L320,0 Z" fill="#B8CFD0" opacity="0.55" />
+                        <!-- Roads -->
+                        <path d="M-10,145 Q80,120 155,155 T310,130" stroke="#FFFFFF" stroke-width="5" fill="none" opacity="0.85" />
+                        <path d="M110,-10 Q145,100 130,195 T175,330" stroke="#FFFFFF" stroke-width="4" fill="none" opacity="0.85" />
+                        <path d="M40,330 Q90,230 220,210 T315,245" stroke="#F8FAFC" stroke-width="3" fill="none" opacity="0.8" />
+                        <!-- Safe Zone circle -->
+                        <circle cx="150" cy="152" r="56" fill="rgba(79,70,229,0.12)" stroke="#4F46E5" stroke-width="1.5" stroke-dasharray="4 4" />
+                      </svg>
+
+                      <!-- Satellite / Normal toggle -->
+                      <div class="absolute top-2.5 right-2.5 bg-white/95 rounded-full p-0.5 shadow-sm border border-slate-200 flex text-[9px] font-semibold">
+                        <span class="px-2 py-0.5 rounded-full bg-slate-900 text-white">Satellite</span>
+                        <span class="px-2 py-0.5 text-slate-600">Normal</span>
+                      </div>
+
+                      <!-- Circular YA Marker -->
+                      <div class="absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+                        <div class="relative w-11 h-11 rounded-full bg-indigo-600 border-[3px] border-white shadow-lg flex items-center justify-center text-white font-bold text-xs">
+                          YA
+                          <span class="w-3 h-3 rounded-full bg-emerald-500 border-2 border-white absolute -bottom-0.5 -right-0.5"></span>
+                        </div>
+                        <div class="mt-1 px-2.5 py-0.5 rounded-full bg-white shadow text-[9.5px] font-bold text-slate-800 whitespace-nowrap">
+                          Yash • 82%
+                        </div>
+                      </div>
+
+                      <!-- Floating Quick Chips -->
+                      <div class="absolute bottom-2.5 left-2 right-2 flex items-center justify-center gap-1.5">
+                        <span class="px-2 py-1 rounded-full bg-white/95 shadow-sm text-[9px] font-semibold text-slate-700 border border-slate-100">Nearby help</span>
+                        <span class="px-2 py-1 rounded-full bg-rose-50/95 shadow-sm text-[9px] font-semibold text-rose-700 border border-rose-100">Medical ID</span>
+                        <span class="px-2 py-1 rounded-full bg-indigo-50/95 shadow-sm text-[9px] font-semibold text-indigo-700 border border-indigo-100">Safe zone</span>
+                      </div>
+                    </div>
+
+                    <!-- Bottom Family Sheet -->
+                    <div class="px-3.5 py-3 bg-white border-t border-slate-100 shrink-0">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex-1">
+                          <div class="text-[11px] font-bold text-slate-900 mb-1">Yash's Family</div>
+                          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-100">
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-semibold text-slate-700">
+                              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                              My Device: <span class="text-emerald-600">Online</span>
+                            </span>
+                            <span class="text-[10px] font-bold text-slate-700">82%</span>
+                          </div>
+                        </div>
+                        <!-- Red Circular SOS -->
+                        <div class="w-12 h-12 rounded-full bg-red-500 shadow-lg shadow-red-500/35 ring-4 ring-red-100 flex items-center justify-center text-white font-extrabold text-[11px] shrink-0">
+                          SOS
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 5-Tab Bottom Bar -->
+                    <div class="px-2 py-2 border-t border-slate-100 bg-white grid grid-cols-5 text-center text-[9px] font-semibold text-slate-400 shrink-0">
+                      <div class="text-blue-600 flex flex-col items-center gap-0.5">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>
+                        <span>Map</span>
+                      </div>
+                      <div class="flex flex-col items-center gap-0.5">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <span>Chat</span>
+                      </div>
+                      <div class="flex flex-col items-center gap-0.5">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+                        <span>Alerts</span>
+                      </div>
+                      <div class="flex flex-col items-center gap-0.5">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        <span>Insights</span>
+                      </div>
+                      <div class="flex flex-col items-center gap-0.5">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33"/></svg>
+                        <span>Settings</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- SCREEN 2: TRACK & INVITE -->
+                  <div id="screen-track" class="phone-screen hidden-screen h-full flex flex-col bg-[#F8FAFF] p-3.5">
+                    <div class="flex items-center justify-between mb-3">
+                      <div class="flex items-center gap-1.5">
+                        <svg class="w-6 h-6 rounded-[6px]" viewBox="0 0 40 40" fill="none">
+                          <rect width="40" height="40" rx="10" fill="url(#locatexLogoGrad)" />
+                          <path d="M13.5 11.5V27.5H27" stroke="#FFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+                          <circle cx="25.5" cy="13.5" r="3.2" stroke="#FFF" stroke-width="2.4" fill="none" />
+                        </svg>
+                        <span class="font-display font-bold text-sm text-slate-900">LocateX</span>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-lg border border-slate-200 bg-white text-[10px] font-semibold text-slate-600">हिंदी</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-sm">
+                      <h3 class="font-display font-extrabold text-[15px] leading-snug text-slate-900 mb-1">
+                        Enter Phone No And Track Location
+                      </h3>
+                      <p class="text-[10.5px] text-slate-500 mb-3">
+                        Invite loved ones to share live GPS with mutual consent.
+                      </p>
+
+                      <div class="flex items-center border border-slate-200 rounded-xl overflow-hidden bg-slate-50 mb-3">
+                        <span class="px-2.5 py-2.5 text-[11px] font-bold text-slate-700 border-r border-slate-200 bg-white">+91</span>
+                        <span class="px-2.5 text-[11px] text-slate-400">Enter mobile number</span>
+                      </div>
+
+                      <div class="w-full py-2.5 rounded-xl bg-blue-600 text-white text-center text-xs font-bold shadow-sm mb-3">
+                        Track Number
+                      </div>
+
+                      <div class="flex items-start justify-between gap-2 text-[9.5px] text-slate-500 leading-tight">
+                        <span class="inline-flex gap-1">
+                          <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                          Mutual consent required • Both phones must install LocateX and approve sharing.
+                        </span>
+                        <span class="font-bold text-slate-800 shrink-0">₹10</span>
+                      </div>
+                    </div>
+
+                    <!-- Sample Preview Card -->
+                    <div class="mt-3 bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-sm">
+                      <div class="text-[9px] font-bold tracking-wider text-slate-400 uppercase mb-1">Circle Invite • Sample Preview</div>
+                      <div class="font-bold text-sm text-slate-900 mb-1">+91 98765 43210</div>
+                      <div class="flex items-center gap-1.5 text-[10px] text-slate-500 mb-3">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        Awaiting consent
+                      </div>
+                      <div class="h-24 rounded-xl bg-slate-50 border border-dashed border-slate-200 flex flex-col items-center justify-center text-center px-3">
+                        <div class="w-8 h-8 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mb-1.5">
+                          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </div>
+                        <span class="text-[9.5px] font-semibold text-slate-600">Live map unlocks after invite is accepted</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- SCREEN 3: LOCATEX AI -->
+                  <div id="screen-ai" class="phone-screen hidden-screen h-full flex flex-col bg-slate-200/70">
+                    <!-- Blurred Map Backdrop Header -->
+                    <div class="h-28 bg-gradient-to-br from-emerald-800/50 via-teal-700/40 to-indigo-900/40 backdrop-blur-sm flex items-center justify-center px-4">
+                      <span class="px-3 py-1 rounded-full bg-white/25 backdrop-blur-md text-white text-[10px] font-semibold">Live Map View</span>
+                    </div>
+
+                    <!-- Bottom-Sheet Chat -->
+                    <div class="flex-1 bg-white rounded-t-3xl -mt-5 shadow-2xl flex flex-col overflow-hidden">
+                      <div class="p-3.5 border-b border-slate-100 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                          <div class="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center text-xs font-bold">✦</div>
+                          <div>
+                            <div class="flex items-center gap-1.5">
+                              <span class="font-bold text-xs text-slate-900">LocateX AI</span>
+                              <span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[8px] font-bold">PRO</span>
+                            </div>
+                            <div class="text-[9.5px] text-slate-500">Live Family Insights • Hindi / Hinglish / EN</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Sync Banner -->
+                      <div class="px-3.5 py-2 bg-emerald-50 border-b border-emerald-100 flex items-center justify-between text-[10px] font-semibold text-emerald-800">
+                        <span>2 members synced</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>LIVE</span>
+                      </div>
+
+                      <!-- Chat Body -->
+                      <div class="flex-1 p-3.5 flex flex-col justify-between bg-[#F8FAFF]">
+                        <div class="bg-white border border-slate-200/80 rounded-2xl rounded-tl-sm p-3 text-[11px] text-slate-700 shadow-sm max-w-[88%]">
+                          Hi! Ask me about LocateX PRO, family pairing, or live family safety.
+                        </div>
+
+                        <div class="space-y-1.5 mt-auto">
+                          <div class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-[10px] font-medium text-slate-700 w-fit shadow-sm">
+                            Where is everyone right now?
+                          </div>
+                          <div class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-[10px] font-medium text-slate-700 w-fit shadow-sm">
+                            Whose battery is low?
+                          </div>
+                          <div class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-[10px] font-medium text-slate-700 w-fit shadow-sm">
+                            Any active Safe Zone or SOS alerts?
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Input Bar -->
+                      <div class="p-3 bg-white border-t border-slate-100 flex items-center gap-2">
+                        <div class="flex-1 px-3 py-2 rounded-xl border border-indigo-200 bg-slate-50 text-[10px] text-slate-400">
+                          Ask in English, हिंदी or Hinglish...
+                        </div>
+                        <div class="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+                          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- SCREEN 4: SIGN IN -->
+                  <div id="screen-signin" class="phone-screen hidden-screen h-full flex flex-col bg-[#F8FAFF] p-4">
+                    <div class="flex items-center justify-between mb-4">
+                      <span class="text-[11px] font-medium text-slate-500">&larr; Back</span>
+                      <div class="flex items-center gap-1.5">
+                        <svg class="w-5 h-5 rounded-[5px]" viewBox="0 0 40 40" fill="none">
+                          <rect width="40" height="40" rx="10" fill="url(#locatexLogoGrad)" />
+                          <path d="M13.5 11.5V27.5H27" stroke="#FFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+                          <circle cx="25.5" cy="13.5" r="3.2" stroke="#FFF" stroke-width="2.4" fill="none" />
+                        </svg>
+                        <span class="font-display font-bold text-xs text-slate-900">LocateX</span>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-lg border border-slate-200 bg-white text-[9.5px] font-semibold text-slate-600">हिंदी</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
+                      <h3 class="font-display font-extrabold text-base text-slate-900 mb-0.5">Sign in to LocateX</h3>
+                      <p class="text-[10.5px] text-slate-500 mb-3.5">Email ID &amp; password authentication</p>
+
+                      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 mb-4 text-[10.5px] font-semibold text-center">
+                        <span class="py-1.5 rounded-lg bg-white text-slate-900 shadow-sm">Sign In</span>
+                        <span class="py-1.5 text-slate-500">Create Account</span>
+                      </div>
+
+                      <div class="space-y-3 mb-4">
+                        <div>
+                          <div class="text-[10px] font-semibold text-slate-700 mb-1">Email ID</div>
+                          <div class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-[10.5px] text-slate-400">you@example.com</div>
+                        </div>
+                        <div>
+                          <div class="text-[10px] font-semibold text-slate-700 mb-1">Password</div>
+                          <div class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-[10.5px] text-slate-400">••••••••</div>
+                        </div>
+                      </div>
+
+                      <div class="w-full py-2.5 rounded-xl bg-[#0F172A] text-white text-center text-xs font-bold shadow-sm mb-3">
+                        Sign In with Email
+                      </div>
+
+                      <p class="text-[9.5px] text-center text-slate-500">
+                        Secured by Firebase Auth • Verified email protects your family circle
+                      </p>
+                    </div>
+                  </div>
+
+                </div>
+                <!-- Home indicator bar -->
+                <div class="h-4 bg-white flex items-center justify-center shrink-0">
+                  <div class="w-24 h-1 rounded-full bg-slate-300"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURES SECTION ==================== -->
+  <section id="features" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600" data-i18n="featuresEyebrow">Built for Families</span>
+        <h2 class="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-slate-900" data-i18n="featuresTitle">
+          Everything You Need for Peace of Mind
+        </h2>
+        <p class="mt-3 text-slate-600 text-sm sm:text-base" data-i18n="featuresSubtitle">
+          Designed for fast performance on Android phones with clear privacy controls for every member.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <!-- Feature 1 -->
+        <div class="reveal rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm hover:shadow-md hover:border-indigo-200 transition-all">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5" data-i18n="f1Title">Live Family Map</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="f1Desc">Real-time GPS tracking with Satellite and Normal map modes so you can check your circle clearly.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="reveal rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm hover:shadow-md hover:border-indigo-200 transition-all">
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2" ry="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="6" y1="11" x2="6" y2="13"/><line x1="10" y1="11" x2="10" y2="13"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5" data-i18n="f2Title">Battery &amp; Online Status</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="f2Desc">Know every family member's battery percentage and live online status at a single glance.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="reveal rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm hover:shadow-md hover:border-indigo-200 transition-all">
+          <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2"/><path d="M12 19v2"/><path d="M3 12h2"/><path d="M19 12h2"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5" data-i18n="f3Title">Safe Zones (Geofencing)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="f3Desc">Get notified when loved ones enter or leave important places like home, school, or work.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="reveal rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm hover:shadow-md hover:border-indigo-200 transition-all">
+          <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5" data-i18n="f4Title">Instant SOS &amp; Medical ID</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="f4Desc">One-tap emergency GPS broadcast, quick nearby help shortcuts, and accessible Medical ID.</p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="reveal rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm hover:shadow-md hover:border-indigo-200 transition-all">
+          <div class="w-11 h-11 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5" data-i18n="f5Title">LocateX AI Assistant</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="f5Desc">Ask natural questions in English, Hindi, or Hinglish about locations, battery, and alerts.</p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="reveal rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm hover:shadow-md hover:border-indigo-200 transition-all">
+          <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5" data-i18n="f6Title">100% Mutual Consent &amp; Privacy</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="f6Desc">Both phones must install LocateX and approve sharing. Pause your GPS anytime from Settings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3-STEP INSTALL GUIDE ==================== -->
+  <section id="install" class="py-16 sm:py-20 bg-[#F8FAFF] border-y border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600" data-i18n="installEyebrow">Quick Setup</span>
+        <h2 class="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-slate-900" data-i18n="installTitle">
+          Install in 3 Simple Steps
+        </h2>
+        <p class="mt-3 text-slate-600 text-sm sm:text-base" data-i18n="installSubtitle">
+          Get LocateX running on your Android phone in under a minute.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Step 01 -->
+        <div class="reveal bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm relative">
+          <div class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-indigo-600 text-white font-display font-extrabold text-base mb-4 shadow-sm shadow-indigo-600/20">01</div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-2" data-i18n="s1Title">Tap Download</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="s1Desc">
+            Press Download LocateX APK to save the official APK file directly to your phone in one click.
+          </p>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="reveal bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm relative">
+          <div class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-blue-600 text-white font-display font-extrabold text-base mb-4 shadow-sm shadow-blue-600/20">02</div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-2" data-i18n="s2Title">Open &amp; Install</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="s2Desc">
+            Tap LocateX.apk in your browser or notification bar. If Android prompts, allow "Install from this source".
+          </p>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="reveal bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm relative">
+          <div class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-600 text-white font-display font-extrabold text-base mb-4 shadow-sm shadow-emerald-600/20">03</div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-2" data-i18n="s3Title">Enable Background GPS</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="s3Desc">
+            Sign in, grant Precise + Allow all the time Location, enable Notifications, and set Battery to Unrestricted.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TRANSPARENT PRICING ==================== -->
+  <section id="pricing" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-xl mx-auto mb-10 reveal">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600" data-i18n="pricingEyebrow">Simple Pricing</span>
+        <h2 class="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-slate-900" data-i18n="pricingTitle">
+          Transparent Family Protection
+        </h2>
+      </div>
+
+      <div class="reveal max-w-lg mx-auto rounded-3xl border-2 border-indigo-200 bg-gradient-to-b from-white to-indigo-50/40 p-7 sm:p-9 shadow-xl shadow-indigo-900/5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold mb-5" data-i18n="planBadge">
+          3-Day Trial Activation
+        </div>
+
+        <div class="flex items-baseline gap-2 mb-1">
+          <span class="font-display font-extrabold text-4xl sm:text-5xl text-slate-900">₹10</span>
+          <span class="text-slate-600 font-medium text-sm sm:text-base" data-i18n="planStart">to start trial</span>
+        </div>
+        <p class="text-sm font-semibold text-slate-700 mb-6" data-i18n="planThen">
+          Then ₹599 / month PRO Subscription
+        </p>
+
+        <ul class="space-y-3 mb-8 text-sm text-slate-700">
+          <li class="flex items-start gap-2.5">
+            <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="p1">Unlimited real-time circle map</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="p2">Safe Zone notifications</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="p3">Instant SOS &amp; Medical ID</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="p4">LocateX AI (EN / Hindi / Hinglish)</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="p5">Server-verified Razorpay UPI AutoPay (cancel anytime)</span>
+          </li>
+        </ul>
+
+        <button
+          type="button"
+          onclick="triggerOneClickDownload()"
+          class="w-full py-4 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-bold text-base shadow-lg shadow-blue-600/25 transition-all cursor-pointer flex items-center justify-center gap-2"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span data-i18n="planCta">Download &amp; Start Trial</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ ACCORDION ==================== -->
+  <section id="faq" class="py-16 sm:py-20 bg-[#F8FAFF] border-t border-slate-200/70">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10 reveal">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600" data-i18n="faqEyebrow">Help &amp; Questions</span>
+        <h2 class="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-slate-900" data-i18n="faqTitle">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="space-y-3 reveal">
+        <!-- FAQ 1 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-slate-900 cursor-pointer">
+            <span data-i18n="q1">Does LocateX track phones secretly without permission?</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content">
+            <p class="px-5 pb-4 text-sm text-slate-600 leading-relaxed" data-i18n="a1">
+              No. LocateX requires 100% mutual consent. Both phones must install the app and approve location sharing, and any member can pause sharing anytime from Settings.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-slate-900 cursor-pointer">
+            <span data-i18n="q2">Why does Chrome say "File might be harmful" when downloading an APK?</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content">
+            <p class="px-5 pb-4 text-sm text-slate-600 leading-relaxed" data-i18n="a2">
+              That is a standard Android browser warning shown for any direct APK download outside the Google Play Store. Tap "Download anyway" to save the official LocateX.apk file, then open it to install.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-slate-900 cursor-pointer">
+            <span data-i18n="q3">How do I keep GPS updating in the background on Android?</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content">
+            <p class="px-5 pb-4 text-sm text-slate-600 leading-relaxed" data-i18n="a3">
+              Grant Precise + "Allow all the time" Location permission, keep Notifications turned ON, and set Battery usage to "Unrestricted" in App Settings so Android doesn't pause tracking.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-slate-900 cursor-pointer">
+            <span data-i18n="q4">Can I cancel the ₹599/month subscription anytime?</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content">
+            <p class="px-5 pb-4 text-sm text-slate-600 leading-relaxed" data-i18n="a4">
+              Yes. You can cancel directly from your UPI app's Autopay / Automatic Payments section anytime before the renewal date.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-slate-900 cursor-pointer">
+            <span data-i18n="q5">Does LocateX support Hindi?</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content">
+            <p class="px-5 pb-4 text-sm text-slate-600 leading-relaxed" data-i18n="a5">
+              Yes. You can switch between English and हिंदी anytime right inside the app, and LocateX AI also understands Hinglish.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FINAL CTA BANNER ==================== -->
+  <section class="py-14 sm:py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="reveal rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-blue-600 px-6 py-12 sm:px-12 sm:py-14 text-center text-white shadow-xl shadow-indigo-600/20">
+        <div class="inline-flex items-center justify-center mb-5 bg-white/15 backdrop-blur-sm p-2.5 rounded-2xl border border-white/20">
+          <svg class="w-10 h-10 rounded-[10px]" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="#FFFFFF" />
+            <path d="M13.5 11.5V27.5H27" stroke="#4F46E5" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="25.5" cy="13.5" r="3.2" stroke="#4F46E5" stroke-width="2.4" fill="none" />
+          </svg>
+        </div>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight mb-3" data-i18n="ctaTitle">
+          Ready to Protect Your Family?
+        </h2>
+        <p class="text-indigo-100 text-sm sm:text-lg max-w-xl mx-auto mb-8" data-i18n="ctaSubtitle">
+          Download the official LocateX Android app in one click.
+        </p>
+        <button
+          type="button"
+          onclick="triggerOneClickDownload()"
+          class="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-white hover:bg-indigo-50 active:scale-[0.98] text-indigo-700 font-bold text-base shadow-lg transition-all cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span data-i18n="ctaBtn">Download LocateX APK</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200 bg-[#F8FAFF] py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <div class="inline-flex items-center gap-2 mb-2">
+          <svg class="w-7 h-7 rounded-[8px]" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="url(#locatexLogoGrad)" />
+            <path d="M13.5 11.5V27.5H27" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="25.5" cy="13.5" r="3.2" stroke="#FFFFFF" stroke-width="2.4" fill="none" />
+          </svg>
+          <span class="font-display font-extrabold text-lg text-slate-900">LocateX</span>
+        </div>
+        <p class="text-xs text-slate-500 max-w-md" data-i18n="footerDisclaimer">
+          Mutual-consent family location sharing app. Both devices must install LocateX and approve sharing. Pause GPS anytime.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 text-xs sm:text-sm font-medium text-slate-600">
+        <a href="#features" class="hover:text-indigo-600" data-i18n="navFeatures">Features</a>
+        <a href="#install" class="hover:text-indigo-600" data-i18n="navInstall">Install Guide</a>
+        <a href="#pricing" class="hover:text-indigo-600" data-i18n="navPricing">Pricing</a>
+        <button type="button" onclick="openInfoModal('privacy')" class="hover:text-indigo-600 cursor-pointer" data-i18n="footerPrivacy">Privacy Policy</button>
+        <button type="button" onclick="openInfoModal('contact')" class="hover:text-indigo-600 cursor-pointer" data-i18n="footerContact">Contact</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== STICKY MOBILE BOTTOM DOWNLOAD BAR ==================== -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <svg class="w-9 h-9 rounded-[10px] shrink-0" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="10" fill="url(#locatexLogoGrad)" />
+        <path d="M13.5 11.5V27.5H27" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="25.5" cy="13.5" r="3.2" stroke="#FFFFFF" stroke-width="2.4" fill="none" />
+      </svg>
+      <div class="truncate">
+        <div class="font-display font-bold text-sm text-slate-900 leading-tight">LocateX</div>
+        <div class="text-[11px] font-medium text-slate-500" data-i18n="stickySub">Official APK</div>
+      </div>
+    </div>
+    <button
+      type="button"
+      onclick="triggerOneClickDownload()"
+      class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-sm font-bold shadow-sm shadow-blue-600/25 shrink-0 cursor-pointer"
+      data-i18n="stickyBtn"
+    >
+      Download
+    </button>
+  </div>
+
+  <!-- ==================== DOWNLOAD CONFIRMATION MODAL ==================== -->
+  <div id="downloadModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/45 backdrop-blur-xs p-0 sm:p-4" onclick="closeModalOnBackdrop(event, 'downloadModal')">
+    <div class="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-slate-100">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-slate-900" data-i18n="dlTitle">Downloading LocateX.apk...</h3>
+            <p class="text-xs text-slate-500" id="dlMeta">Official Android App • v1.0</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('downloadModal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer" aria-label="Close">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <ol class="space-y-2.5 text-sm text-slate-700 bg-slate-50 rounded-2xl p-4 border border-slate-100 mb-5">
+        <li class="flex gap-2.5"><span class="font-bold text-indigo-600">1.</span><span data-i18n="dlStep1">Open the download notification when finished.</span></li>
+        <li class="flex gap-2.5"><span class="font-bold text-indigo-600">2.</span><span data-i18n="dlStep2">Allow "Install unknown apps" if Android asks.</span></li>
+        <li class="flex gap-2.5"><span class="font-bold text-indigo-600">3.</span><span data-i18n="dlStep3">Sign in &amp; enable "Allow all the time" GPS.</span></li>
+      </ol>
+
+      <a
+        id="fallbackDownloadLink"
+        href="./LocateX.apk"
+        download="LocateX.apk"
+        class="block w-full py-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-center text-sm font-semibold transition-colors"
+        data-i18n="dlFallback"
+      >
+        Tap here if download didn't start
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== PRIVACY / CONTACT MODAL ==================== -->
+  <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-xs p-4" onclick="closeModalOnBackdrop(event, 'infoModal')">
+    <div class="w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl border border-slate-100">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="infoModalTitle" class="font-display font-bold text-lg text-slate-900">Privacy Policy</h3>
+        <button type="button" onclick="closeModal('infoModal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer" aria-label="Close">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="infoModalBody" class="text-sm text-slate-600 leading-relaxed space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /**
+     * ============================================================
+     * LOCATEX ONE-CLICK DOWNLOAD CONFIGURATION
+     * Update `apkDownloadUrl` when hosting on a new CDN or GitHub Release.
+     * ============================================================
+     */
+    const LOCATEX_CONFIG = {
+      apkDownloadUrl: "./LocateX.apk",
+      apkFileName: "LocateX.apk",
+      version: "v1.0",
+      minAndroid: "Android 8.0+",
+      playStoreUrl: "",
+      supportEmail: "support@locatex.online"
+    };
+
+    // Translations dictionary (English / Hindi)
+    const I18N = {
+      en: {
+        navFeatures: "Features",
+        navInstall: "Install Guide",
+        navPricing: "Pricing",
+        navFaq: "FAQ",
+        navDownload: "Download APK",
+        heroBadge: "Official Android APK • Mutual Consent GPS",
+        heroTitle: "Stay Connected with Your Family in Real Time",
+        heroSubtitle: "Live GPS map, Safe Zones, battery alerts, Instant SOS, and LocateX AI — built for families with 100% mutual consent.",
+        heroCta: "Download LocateX APK",
+        heroSecondary: "How to Install (30 sec)",
+        heroMicro: "Free to download • " + LOCATEX_CONFIG.minAndroid + " • Safe & verified mutual-consent app",
+        trust1: "100% Mutual Consent",
+        trust2: "Pause Anytime",
+        trust3: "Firebase Auth",
+        trust4: "Hindi & EN",
+        tabMap: "Live Map",
+        tabTrack: "Track & Invite",
+        tabAi: "LocateX AI",
+        tabSignin: "Sign In",
+        featuresEyebrow: "Built for Families",
+        featuresTitle: "Everything You Need for Peace of Mind",
+        featuresSubtitle: "Designed for fast performance on Android phones with clear privacy controls for every member.",
+        f1Title: "Live Family Map",
+        f1Desc: "Real-time GPS tracking with Satellite and Normal map modes so you can check your circle clearly.",
+        f2Title: "Battery & Online Status",
+        f2Desc: "Know every family member's battery percentage and live online status at a single glance.",
+        f3Title: "Safe Zones (Geofencing)",
+        f3Desc: "Get notified when loved ones enter or leave important places like home, school, or work.",
+        f4Title: "Instant SOS & Medical ID",
+        f4Desc: "One-tap emergency GPS broadcast, quick nearby help shortcuts, and accessible Medical ID.",
+        f5Title: "LocateX AI Assistant",
+        f5Desc: "Ask natural questions in English, Hindi, or Hinglish about locations, battery, and alerts.",
+        f6Title: "100% Mutual Consent & Privacy",
+        f6Desc: "Both phones must install LocateX and approve sharing. Pause your GPS anytime from Settings.",
+        installEyebrow: "Quick Setup",
+        installTitle: "Install in 3 Simple Steps",
+        installSubtitle: "Get LocateX running on your Android phone in under a minute.",
+        s1Title: "Tap Download",
+        s1Desc: "Press Download LocateX APK to save the official APK file directly to your phone in one click.",
+        s2Title: "Open & Install",
+        s2Desc: "Tap LocateX.apk in your browser or notification bar. If Android prompts, allow \"Install from this source\".",
+        s3Title: "Enable Background GPS",
+        s3Desc: "Sign in, grant Precise + Allow all the time Location, enable Notifications, and set Battery to Unrestricted.",
+        pricingEyebrow: "Simple Pricing",
+        pricingTitle: "Transparent Family Protection",
+        planBadge: "3-Day Trial Activation",
+        planStart: "to start trial",
+        planThen: "Then ₹599 / month PRO Subscription",
+        p1: "Unlimited real-time circle map",
+        p2: "Safe Zone notifications",
+        p3: "Instant SOS & Medical ID",
+        p4: "LocateX AI (EN / Hindi / Hinglish)",
+        p5: "Server-verified Razorpay UPI AutoPay (cancel anytime)",
+        planCta: "Download & Start Trial",
+        faqEyebrow: "Help & Questions",
+        faqTitle: "Frequently Asked Questions",
+        q1: "Does LocateX track phones secretly without permission?",
+        a1: "No. LocateX requires 100% mutual consent. Both phones must install the app and approve location sharing, and any member can pause sharing anytime from Settings.",
+        q2: "Why does Chrome say \"File might be harmful\" when downloading an APK?",
+        a2: "That is a standard Android browser warning shown for any direct APK download outside the Google Play Store. Tap \"Download anyway\" to save the official LocateX.apk file, then open it to install.",
+        q3: "How do I keep GPS updating in the background on Android?",
+        a3: "Grant Precise + \"Allow all the time\" Location permission, keep Notifications turned ON, and set Battery usage to \"Unrestricted\" in App Settings so Android doesn't pause tracking.",
+        q4: "Can I cancel the ₹599/month subscription anytime?",
+        a4: "Yes. You can cancel directly from your UPI app's Autopay / Automatic Payments section anytime before the renewal date.",
+        q5: "Does LocateX support Hindi?",
+        a5: "Yes. You can switch between English and हिंदी anytime right inside the app, and LocateX AI also understands Hinglish.",
+        ctaTitle: "Ready to Protect Your Family?",
+        ctaSubtitle: "Download the official LocateX Android app in one click.",
+        ctaBtn: "Download LocateX APK",
+        footerDisclaimer: "Mutual-consent family location sharing app. Both devices must install LocateX and approve sharing. Pause GPS anytime.",
+        footerPrivacy: "Privacy Policy",
+        footerContact: "Contact",
+        stickySub: "Official APK",
+        stickyBtn: "Download",
+        dlTitle: "Downloading LocateX.apk...",
+        dlStep1: "Open the download notification when finished.",
+        dlStep2: "Allow \"Install unknown apps\" if Android asks.",
+        dlStep3: "Sign in & enable \"Allow all the time\" GPS.",
+        dlFallback: "Tap here if download didn't start"
+      },
+      hi: {
+        navFeatures: "फ़ीचर्स",
+        navInstall: "इंस्टॉल गाइड",
+        navPricing: "प्राइसिंग",
+        navFaq: "FAQ",
+        navDownload: "APK डाउनलोड करें",
+        heroBadge: "ऑफ़िशियल Android APK • आपसी सहमति GPS",
+        heroTitle: "अपने परिवार से रियल-टाइम जुड़े रहें",
+        heroSubtitle: "लाइव GPS मैप, सेफ़ ज़ोन, बैटरी अलर्ट, इंस्टेंट SOS और LocateX AI — 100% आपसी सहमति के साथ परिवार की सुरक्षा के लिए।",
+        heroCta: "LocateX APK डाउनलोड करें",
+        heroSecondary: "कैसे इंस्टॉल करें (30 सेकंड)",
+        heroMicro: "डाउनलोड के लिए फ्री • " + LOCATEX_CONFIG.minAndroid + " • सुरक्षित और आपसी सहमति वाला ऐप",
+        trust1: "100% आपसी सहमति",
+        trust2: "कभी भी पॉज़ करें",
+        trust3: "Firebase Auth",
+        trust4: "हिंदी और EN",
+        tabMap: "लाइव मैप",
+        tabTrack: "ट्रैक व इनवाइट",
+        tabAi: "LocateX AI",
+        tabSignin: "साइन इन",
+        featuresEyebrow: "परिवारों के लिए बनाया गया",
+        featuresTitle: "मन की शांति के लिए ज़रूरी हर फ़ीचर",
+        featuresSubtitle: "हर सदस्य के लिए आसान प्राइवेसी कंट्रोल और तेज़ Android परफॉर्मेंस।",
+        f1Title: "लाइव फ़ैमिली मैप",
+        f1Desc: "Satellite और Normal मैप मोड के साथ अपने परिवार की रियल-टाइम लोकेशन साफ़ देखें।",
+        f2Title: "बैटरी और ऑनलाइन स्टेटस",
+        f2Desc: "एक नज़र में जानें कि किस सदस्य का फ़ोन ऑनलाइन है और कितनी बैटरी बाकी है।",
+        f3Title: "सेफ़ ज़ोन (जियोफ़ेंसिंग)",
+        f3Desc: "घर, स्कूल या ऑफ़िस पहुँचने और निकलने पर तुरंत नोटिफ़िकेशन पाएं।",
+        f4Title: "इंस्टेंट SOS और मेडिकल ID",
+        f4Desc: "एक टैप में इमरजेंसी GPS अलर्ट भेजें और ज़रूरत पर Medical ID व Nearby Help देखें।",
+        f5Title: "LocateX AI असिस्टेंट",
+        f5Desc: "English, हिंदी या Hinglish में लोकेशन, बैटरी और अलर्ट से जुड़े सवाल पूछें।",
+        f6Title: "100% आपसी सहमति व प्राइवेसी",
+        f6Desc: "दोनों फ़ोन में LocateX इंस्टॉल और सहमति ज़रूरी है। Settings से कभी भी GPS पॉज़ करें।",
+        installEyebrow: "आसान सेटअप",
+        installTitle: "सिर्फ़ 3 स्टेप्स में इंस्टॉल करें",
+        installSubtitle: "एक मिनट से भी कम समय में अपने Android फ़ोन पर LocateX शुरू करें।",
+        s1Title: "डाउनलोड दबाएं",
+        s1Desc: "एक क्लिक में ऑफ़िशियल APK फ़ाइल सेव करने के लिए LocateX APK डाउनलोड करें दबाएं।",
+        s2Title: "खोलें और इंस्टॉल करें",
+        s2Desc: "नोटिफ़िकेशन या ब्राउज़र से LocateX.apk खोलें और ज़रूरत हो तो \"Install from this source\" अनुमति दें।",
+        s3Title: "बैकग्राउंड GPS चालू करें",
+        s3Desc: "साइन इन करें, Precise + \"Allow all the time\" लोकेशन, Notifications और Battery \"Unrestricted\" सेट करें।",
+        pricingEyebrow: "सरल प्राइसिंग",
+        pricingTitle: "पारदर्शी फ़ैमिली सुरक्षा प्लान",
+        planBadge: "3-दिन का ट्रायल एक्टिवेशन",
+        planStart: "से ट्रायल शुरू करें",
+        planThen: "इसके बाद ₹599 / माह PRO सब्सक्रिप्शन",
+        p1: "अनलिमिटेड रियल-टाइम सर्कल मैप",
+        p2: "सेफ़ ज़ोन नोटिफ़िकेशन",
+        p3: "इंस्टेंट SOS और मेडिकल ID",
+        p4: "LocateX AI (EN / हिंदी / Hinglish)",
+        p5: "Razorpay UPI AutoPay से सुरक्षित (कभी भी कैंसल करें)",
+        planCta: "डाउनलोड करें और ट्रायल शुरू करें",
+        faqEyebrow: "सहायता व प्रश्न",
+        faqTitle: "अक्सर पूछे जाने वाले सवाल",
+        q1: "क्या LocateX बिना अनुमति के चुपचाप लोकेशन ट्रैक करता है?",
+        a1: "नहीं। LocateX में 100% आपसी सहमति ज़रूरी है। दोनों फ़ोन में ऐप इंस्टॉल और लोकेशन शेयरिंग की मंज़ूरी देनी होती है, और कोई भी सदस्य Settings से कभी भी शेयरिंग रोक सकता है।",
+        q2: "APK डाउनलोड करते समय Chrome \"File might be harmful\" क्यों दिखाता है?",
+        a2: "यह Play Store के बाहर किसी भी सीधे APK डाउनलोड पर दिखने वाली सामान्य Android चेतावनी है। \"Download anyway\" दबाएं और ऑफ़िशियल LocateX.apk इंस्टॉल करें।",
+        q3: "Android के बैकग्राउंड में GPS लगातार कैसे चालू रखें?",
+        a3: "App Settings में Precise + \"Allow all the time\" लोकेशन अनुमति दें, Notifications चालू रखें, और Battery को \"Unrestricted\" पर सेट करें।",
+        q4: "क्या मैं ₹599/माह सब्सक्रिप्शन कभी भी कैंसल कर सकता हूँ?",
+        a4: "हाँ। आप रिन्यूअल तारीख से पहले अपने UPI ऐप के Autopay / Automatic Payments से कभी भी कैंसल कर सकते हैं।",
+        q5: "क्या LocateX हिंदी में चलता है?",
+        a5: "हाँ। आप ऐप के अंदर कभी भी English और हिंदी के बीच स्विच कर सकते हैं, और LocateX AI Hinglish भी समझता है।",
+        ctaTitle: "अपने परिवार की सुरक्षा के लिए तैयार हैं?",
+        ctaSubtitle: "एक क्लिक में ऑफ़िशियल LocateX Android ऐप डाउनलोड करें।",
+        ctaBtn: "LocateX APK डाउनलोड करें",
+        footerDisclaimer: "आपसी सहमति पर आधारित फ़ैमिली लोकेशन शेयरिंग ऐप। दोनों डिवाइस में LocateX इंस्टॉल और मंज़ूरी ज़रूरी है।",
+        footerPrivacy: "प्राइवेसी पॉलिसी",
+        footerContact: "संपर्क करें",
+        stickySub: "ऑफ़िशियल APK",
+        stickyBtn: "डाउनलोड",
+        dlTitle: "LocateX.apk डाउनलोड हो रहा है...",
+        dlStep1: "डाउनलोड पूरा होने पर नोटिफ़िकेशन खोलें।",
+        dlStep2: "पूछे जाने पर \"Install unknown apps\" अनुमति दें।",
+        dlStep3: "साइन इन करें और \"Allow all the time\" GPS चालू करें।",
+        dlFallback: "डाउनलोड शुरू न हुआ हो तो यहाँ टैप करें"
+      }
+    };
+
+    let currentLang = "en";
+
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "hi" : "en";
+      document.documentElement.lang = currentLang;
+      document.getElementById("langToggleLabel").textContent = currentLang === "en" ? "हिंदी" : "EN";
+
+      const dict = I18N[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+    }
+
+    /**
+     * One-Click APK Download Handler
+     * Triggers an immediate file download and shows the quick install modal.
+     */
+    function triggerOneClickDownload() {
+      const a = document.createElement("a");
+      a.href = LOCATEX_CONFIG.apkDownloadUrl;
+      a.download = LOCATEX_CONFIG.apkFileName;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      const fallback = document.getElementById("fallbackDownloadLink");
+      if (fallback) {
+        fallback.href = LOCATEX_CONFIG.apkDownloadUrl;
+        fallback.setAttribute("download", LOCATEX_CONFIG.apkFileName);
+      }
+      const meta = document.getElementById("dlMeta");
+      if (meta) {
+        meta.textContent = `Official Android App • ${LOCATEX_CONFIG.version} • ${LOCATEX_CONFIG.minAndroid}`;
+      }
+
+      const modal = document.getElementById("downloadModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function closeModalOnBackdrop(event, id) {
+      if (event.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    function openInfoModal(type) {
+      const title = document.getElementById("infoModalTitle");
+      const body = document.getElementById("infoModalBody");
+
+      if (type === "privacy") {
+        title.textContent = currentLang === "hi" ? "प्राइवेसी पॉलिसी" : "Privacy Policy";
+        body.innerHTML = currentLang === "hi"
+          ? `<p>LocateX 100% आपसी सहमति पर काम करता है। किसी भी फ़ोन की लोकेशन केवल तभी शेयर होती है जब दोनों डिवाइस पर LocateX इंस्टॉल हो और यूज़र ने स्पष्ट मंज़ूरी दी हो।</p>
+             <p>आप Settings से कभी भी लाइव GPS शेयरिंग रोक सकते हैं। अकाउंट या डेटा सहायता के लिए हमें <strong>${LOCATEX_CONFIG.supportEmail}</strong> पर ईमेल करें।</p>`
+          : `<p>LocateX operates strictly on 100% mutual consent. Location is shared only after both devices install LocateX and explicitly approve joining a family circle.</p>
+             <p>Every member can pause live GPS sharing anytime from Settings. For privacy or data requests, email us at <strong>${LOCATEX_CONFIG.supportEmail}</strong>.</p>`;
+      } else {
+        title.textContent = currentLang === "hi" ? "संपर्क करें" : "Contact LocateX Support";
+        body.innerHTML = currentLang === "hi"
+          ? `<p>ऐप इंस्टॉल, बैकग्राउंड GPS, या सब्सक्रिप्शन से जुड़ी किसी भी सहायता के लिए संपर्क करें:</p>
+             <p class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-indigo-700">${LOCATEX_CONFIG.supportEmail}</p>`
+          : `<p>Need help with APK installation, background GPS setup, or your subscription? Reach out to our team:</p>
+             <p class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-indigo-700">${LOCATEX_CONFIG.supportEmail}</p>`;
+      }
+
+      const modal = document.getElementById("infoModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    // Smartphone Preview Tab Switcher
+    function switchPreview(screenName) {
+      ["map", "track", "ai", "signin"].forEach((name) => {
+        const screen = document.getElementById(`screen-${name}`);
+        if (screen) {
+          if (name === screenName) {
+            screen.classList.remove("hidden-screen");
+          } else {
+            screen.classList.add("hidden-screen");
+          }
+        }
+      });
+
+      document.querySelectorAll(".preview-tab").forEach((btn) => {
+        const active = btn.getAttribute("data-tab") === screenName;
+        btn.className = active
+          ? "preview-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition-all cursor-pointer"
+          : "preview-tab px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer";
+      });
+    }
+
+    // FAQ Accordion Toggle
+    function toggleFaq(button) {
+      const item = button.closest(".faq-item");
+      const wasOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item").forEach((el) => el.classList.remove("open"));
+      if (!wasOpen) {
+        item.classList.add("open");
+      }
+    }
+
+    // Subtle Scroll Reveal Observer
+    window.addEventListener("DOMContentLoaded", () => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
